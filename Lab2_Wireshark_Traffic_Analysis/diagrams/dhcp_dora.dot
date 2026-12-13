@@ -1,0 +1,10 @@
+digraph G { rankdir=LR; nodesep=0.3; ranksep=0.6;
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11];
+ edge [fontname="DejaVu Sans", fontsize=9];
+ C [label="Client\n(0.0.0.0, chưa có IP)", fillcolor="#dff0d8"];
+ S [label="DHCP server\n(10.0.2.2)", fillcolor="#fde3c8"];
+ C -> S [label="1. DISCOVER  (0.0.0.0 → 255.255.255.255)"];
+ S -> C [label="2. OFFER  (IP đề xuất, mask, gateway, DNS, lease)"];
+ C -> S [label="3. REQUEST  (chọn IP được đề xuất / gia hạn)"];
+ S -> C [label="4. ACK  (xác nhận, bắt đầu thời hạn thuê)"];
+}
