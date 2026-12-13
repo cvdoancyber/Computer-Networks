@@ -91,8 +91,6 @@ ping -i <TTL> <địa chỉ>        (Windows)
 ping -t <TTL> <địa chỉ>        (Linux)
 ```
 
-> **Sửa so với bản gốc:** bản gốc ghi `-i <thời gian sống tính bằng mili giây>`. TTL không đo bằng thời gian mà là **số bước nhảy (hop)** tối đa: mỗi router giảm TTL đi 1 và hủy gói khi TTL về 0.
-
 ![Hình 6 – Đặt TTL = 64 bằng ping -i](images/fig06.png)
 
 *Hình 6 – Đặt TTL = 64 bằng ping -i*
@@ -318,8 +316,6 @@ FTP dùng **hai kết nối**:
 
 - **kênh điều khiển (control)**: server luôn lắng nghe ở cổng **21**;
 - **kênh dữ liệu (data)**: ở chế độ **active**, server mở kết nối từ cổng **20** tới cổng do client báo bằng lệnh `PORT`; ở chế độ **passive**, server báo cho client một cổng động. Trong phiên này client dùng chế độ passive mở rộng (`EPSV`), server trả `229 Entering Extended Passive Mode (|||1046|)`, nên kênh dữ liệu đi qua cổng **1046**.
-
-> **Sửa so với bản gốc:** bản gốc chỉ trả lời “cổng 21”. Đó là cổng của kênh điều khiển; cổng của kênh dữ liệu được chọn theo chế độ active hoặc passive như trên.
 
 **3. Gói FTP khác gói FTP-DATA thế nào?**
 
