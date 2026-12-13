@@ -95,8 +95,6 @@ nc 192.168.2.4 12345             # máy 2 -> in ra "chuvan"
 | 4 | Chặn **nhận** gói tới IP của máy B | máy B | `iptables -A INPUT -d 192.168.2.4 -j DROP` |
 | 5 | Chặn ICMP có kích thước > 1000 byte **và** TTL < 10 | máy B | `iptables -A INPUT -p icmp -m length --length 1001: -m ttl --ttl-lt 10 -j DROP` (tương tự cho `OUTPUT`) |
 
-> **Sửa so với bản gốc:** ở yêu cầu 3, bản gốc đặt luật `iptables -A OUTPUT -s 192.168.1.2 -j DROP` trên **máy B**. Gói do máy B gửi ra không bao giờ có địa chỉ nguồn là IP của máy A, nên luật đó không bao giờ khớp. Luật `OUTPUT -s 192.168.1.2` phải đặt trên chính máy A; nếu đặt trên máy B thì dùng `INPUT -s 192.168.1.2`, như trong phần kiểm thử 4.3.
-
 Giải thích các tham số: `-A` thêm luật vào cuối chain; `INPUT`/`OUTPUT` là gói đến/đi của chính máy; `-p` là giao thức; `--dport`/`--sport` là cổng đích/nguồn; `-s`/`-d` là địa chỉ nguồn/đích; module `length` so sánh **tổng độ dài gói IP**; module `ttl` so sánh trường TTL; `DROP` bỏ gói mà không phản hồi.
 
 ## 4. Kiểm tra các luật
@@ -124,8 +122,6 @@ Máy 4 nghe UDP (`nc -u -l 12345`) và thêm luật `INPUT -p udp --sport 12345 
 ![Hình 7 – Thử chặn UDP](images/fig07_udp_test.png)
 
 *Hình 7 – Thử chặn UDP*
-
-> **Sửa so với bản gốc:** luật `--sport 12345` chặn datagram có **cổng nguồn** 12345. Trong phép thử này máy 2 gửi từ một cổng nguồn ngẫu nhiên tới cổng đích 12345, nên về nguyên tắc luật **không khớp** với gói của máy 2. Có hai cách thử cho nhất quán:
 >
 > - giữ đúng yêu cầu “chặn UDP **từ** cổng netcat”: bên gửi phải gắn cổng nguồn 12345, ví dụ `echo "hi" | nc -u -p 12345 192.168.2.4 5000`, còn máy 4 nghe ở cổng 5000;
 > - nếu muốn chặn datagram **tới** server netcat trên máy 4 thì luật phải là `iptables -A INPUT -p udp --dport 12345 -j DROP`.
