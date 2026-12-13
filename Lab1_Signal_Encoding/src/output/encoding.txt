@@ -1,0 +1,26 @@
+message    : Чу В.Д.
+source     : D7 F3 20 C2 2E C4 2E  (56 bits)
+             11010111 11110011 00100000 11000010 00101110 11000100 00101110
+4B/5B      : DB FB 5A 7B 54 A7 34 AA 70  (70 bits)
+             11011011 11111011 01011010 01111011 01010100 10100111 00110100 10101010 011100
+scrambled  : D0 D4 29 DF 6B 48 F8  (56 bits)
+             11010000 11010100 00101001 11011111 01101011 01001000 11111000
+redundancy : 25%
+
+Physical coding of the source message (first 32 bits)
+  code             f0    f_low   f_high        S    f_avg   k_max
+  NRZ          500.00    71.43     3500  3428.57   218.75   7
+  RZ          1000.00   500.00     7000  6500.00   906.25   2
+  PAM-5        250.00    83.33     1750  1666.67   171.88   3
+  Manchester  1000.00   500.00     7000  6500.00   796.88   2
+  MLT-3        250.00    41.67     1750  1708.33   125.00   6
+
+Logical coding 4B/5B (first 40 bits)
+  code             f0    f_low   f_high        S    f_avg   k_max
+  MLT-3        250.00    83.33     1750  1666.67   162.50   3
+  Manchester  1000.00   500.00     7000  6500.00   712.50   2
+
+Scrambled message (first 32 bits)
+  code             f0    f_low   f_high        S    f_avg   k_max
+  MLT-3        250.00    50.00     1750  1700.00   132.81   5
+  Manchester  1000.00   500.00     7000  6500.00   750.00   2
