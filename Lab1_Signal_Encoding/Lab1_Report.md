@@ -71,8 +71,6 @@ f_min = f₀ / k_max
 f_tb  = Σ (độ dài đoạn × tần số đoạn) / tổng độ dài
 ```
 
-> **Sửa so với bản gốc:** bản gốc tính một số giá trị không nhất quán với chính phép phân tích chuỗi bit của mình. Ví dụ với NRZ, công thức f_tb của bản gốc có chuỗi 7 bit giống nhau (số hạng `7/7·f₀`), nhưng f_min lại lấy C/4 = 250 MHz thay vì f₀/7 ≈ 71,43 MHz. Với MLT-3, tổng 9 + 3 + 2 + 1 + 1 = 16 nên f_tb = 16/32·f₀ = 125 MHz, không phải 93,75 MHz. Mọi giá trị dưới đây được tính lại bằng `src/encoding.py`; chuỗi bit ban đầu, chuỗi 4B/5B và chuỗi sau scrambling của bản gốc đều chính xác.
-
 ## 3. Mã hóa vật lý thông điệp ban đầu
 
 ### 3.1. NRZ (Non-Return-to-Zero)
@@ -103,8 +101,6 @@ f_tb  = (26·f₀ + 6·f₀/2)/32 = 906,25 MHz
 S     = 7000 − 500  = 6500 MHz
 ```
 
-> **Sửa so với bản gốc:** bản gốc ghi f_max = 7000 **GHz** (đúng là 7000 MHz). Với RZ mỗi bit đều có xung nên không có đoạn nào chậm hơn mẫu xen kẽ, do đó f_min = f₀/2 = 500 MHz chứ không phải C/4.
-
 ![Hình 2 – Mã RZ lưỡng cực](images/fig02_rz.png)
 
 *Hình 2 – Mã RZ lưỡng cực*
@@ -120,9 +116,6 @@ f_min = f₀/3        ≈ 83,33 MHz
 f_tb  = (7·f₀ + 3·2·f₀/2 + 1·3·f₀/3)/16 = 11/16·f₀ ≈ 171,88 MHz
 S     = 1750 − 83,33 ≈ 1666,67 MHz
 ```
-
-> **Sửa so với bản gốc:** bản gốc lấy f_min = f₀/4 = 62,5 MHz trong khi chuỗi ký hiệu giống nhau dài nhất chỉ là 3; và chia tổng có trọng số theo ký hiệu cho 32 (số bit) thay vì 16 (số ký hiệu), nên f_tb bị giảm một nửa (85,94 thay vì 171,88 MHz).
-
 ![Hình 3 – Mã PAM-5](images/fig03_pam5.png)
 
 *Hình 3 – Mã PAM-5*
@@ -240,8 +233,6 @@ S     = 6500 MHz
 | MLT-3 | 250 | 83,33 | 1750 | 162,5 | 1666,67 |
 
 Sau 4B/5B, đoạn giữ mức dài nhất của MLT-3 giảm từ 6 xuống 3 bit, nên khả năng đồng bộ tốt hơn và f_min tăng. **MLT-3** là phương pháp tốt nhất: băng thông cần thiết nhỏ hơn Manchester gần 4 lần, tần số trung bình thấp.
-
-> **Sửa so với bản gốc:** bản gốc lấy f_min = 4·f₀/5 = 200 MHz, không ứng với đoạn tín hiệu nào; và phép tính f_tb chỉ cộng được 37 trên 40 bit.
 >
 > **Lưu ý:** 4B/5B thêm 25 % bit dư thừa. Muốn giữ tốc độ dữ liệu có ích 1 Gbit/s thì tốc độ đường truyền phải là 1,25 Gbaud (như trong Fast/Gigabit Ethernet). Theo phương pháp của bài, các tính toán ở đây vẫn giữ C = 1000 Mbit/s.
 
@@ -273,8 +264,6 @@ S     = 1750 − 50 = 1700 MHz
 ![Hình 8 – MLT-3 sau scrambling](images/fig08_scrambled_mlt3.png)
 
 *Hình 8 – MLT-3 sau scrambling*
-
-> **Sửa so với bản gốc:** bản gốc ghi f_min = 4·f₀/9 ≈ 111,11 MHz và f_tb = 156,25 MHz. Theo chính phép phân tích của bản gốc (9 bit đoạn đơn, 5 đoạn 2 bit, 1 đoạn 3 bit, 2 đoạn 5 bit), đoạn dài nhất là 5 bit nên f_min = f₀/5 = 50 MHz, còn tổng 9 + 5 + 1 + 2 = 17 cho f_tb ≈ 132,81 MHz.
 
 ### 5.2. Manchester
 
